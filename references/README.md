@@ -4,6 +4,7 @@ Use this index for progressive loading; all files are teaching playbooks, not au
 
 |Document|Read when|Key output|
 |---|---|---|
+|[Gotchas 经验库](gotchas.md)|Every new deck|Failure modes, prevention and practice gate|
 |[01 数学推理](01-math-reasoning.md)|Any task|Facts, ledger, proof/verification|
 |[02 教学分镜](02-pedagogy-storyboard.md)|Any deck|Cognitive sequence, teacher questions|
 |[03 视觉语义](03-visual-patterns.md)|Any diagram|Mapping, scale, invariants|

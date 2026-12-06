@@ -29,3 +29,6 @@ ID / gate / severity / expected / observed / evidence / root_cause / proposed_fi
 
 ## 7. 交付报告最小格式
 版本/commit、输入/文件、方法与假设、检查范围、执行命令、环境、结果计数、失败与修复、未检项、已知风险、真实产物路径。不要复用历史 QA 声称当前版本通过。可机器读取的 QA 模板见 assets/templates/qa-report.schema.json（若尚未发布则用本节表格），质量门禁由审稿人与实际执行证据共同决定。
+
+## 8. 新课件终页与经验库门禁
+P1：最后一页不是同类独立练习，或练习答案默认泄露。验收：末页 role=practice、题意自足、变式已独立验算、初始状态无答案、每一步揭晓与撤回可操作。读 gotchas.md 相关 ID；实际缺陷写入 QA，若授权维护 Skill 则将新根因沉淀至 gotchas.md。历史示例不自动获得新规范 PASS。

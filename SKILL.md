@@ -23,7 +23,7 @@ description: 将用户提供的数学题（文字、截图、讲义、试卷）�
 
 ## 3. 资源路由（渐进式加载）
 
-先读本文件与 `references/README.md`。完整课件任务必读 01/02/03/06/09，再按实现需要读04/05/10及对应专题。避免无差别加载所有文档。
+先读本文件与 `references/README.md`、`references/gotchas.md`（每次生成必读）。完整课件任务必读 01/02/03/06/09，再按实现需要读04/05/10及对应专题。避免无差别加载所有文档。
 
 | 需要解决的任务 | 读取 |
 |---|---|
@@ -119,6 +119,8 @@ python scripts/browser_check.py /path/to/lesson.html --out /tmp/lesson-qa
 
 ## 5. 最低验收清单
 
+- [ ] **最后一页为独立同类迁移练习**：至少改变一个条件，已独立求解验算；默认只显示题面，提示、推导和答案逐步揭晓，图示/图注/无障碍文本不提前泄露。新分镜末页标记 `role: practice`，不以总结页代替。
+
 - [ ] 原题完整，数字和单位准确；假设透明。
 - [ ] 解题正确，至少一次独立核对；限制完全遵守。
 - [ ] 每页一个主要认知任务；先提问再揭晓；图示与数字一致。
@@ -151,3 +153,7 @@ python scripts/browser_check.py /path/to/lesson.html --out /tmp/lesson-qa
 ## V2.5 Reference depth and evidence contract
 
 每个专题先建立数学结构、推导与反例，再选择组件。文档中的未实现案例不可冒充已有组件。四层 QA 按 `assets/templates/qa-report.schema.json` 记录状态与证据；没有实际运行不得填 PASS。历史 QA 不可当作新版本证据。改良分镜见 `examples/grass-storyboard.json`，与历史14页标题一致，但历史HTML未重绘，不能宣称视觉缺陷已修复。
+
+## V2.5.1 经验反馈与结尾练习（新课件硬约束）
+
+必读 `references/gotchas.md`，按相关 ID 预防错误；生成后将实际失败、根因、修复与回归沉淀回经验库（仅在用户授权修改仓库时提交）。所有新课件最后一页必须有同类独立习题，学生先尝试，提示和答案逐次揭晓；使用 `role: practice`，DOM 可采用 `data-role="practice"`。先验算变式的存在性、唯一性或完整分类。历史示例保留，重制时遵循新规范。

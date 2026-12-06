@@ -95,6 +95,13 @@
               "type": "string",
               "minLength": 1
             }
+          },
+          "role": {
+            "enum": [
+              "lesson",
+              "practice"
+            ],
+            "description": "New decks must end with a practice slide; legacy storyboards may omit role."
           }
         }
       }

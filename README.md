@@ -67,6 +67,10 @@ The reference library is now a set of worked teaching manuals rather than short 
 
 The revised [14-page grass storyboard](examples/grass-storyboard.json) matches archived page titles and includes distinct questions, misconception checks, and exit criteria. The original HTML is preserved; the storyboard documents recommended repairs, not a claim that the old HTML has been redrawn. [V2.5 audit](qa/v2.5-reference-audit.md) · [Domain review](qa/v2.5-domain-review.md) · [V2.5 validation](qa/v2.5-validation.md).
 
+## Gotchas & final practice
+
+Read [gotchas.md](references/gotchas.md) before creating each new deck. It records mathematical, pedagogical, visual and engineering failure modes, concrete prevention and regression criteria. Every new deck must end with an independently verified transfer exercise with hidden-by-default hints and answer. Archived examples are preserved; this rule applies when creating or revising decks.
+
 ## High-school visual toolkit
 
 | Module | Implemented capabilities | Important boundary |

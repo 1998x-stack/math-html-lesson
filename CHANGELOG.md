@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.5.1
+- Added mandatory gotchas knowledge base, final-page transfer exercise contract and corresponding pedagogy/QA rules.
+- Added optional storyboard role field for backward compatibility; new deck authors must mark final practice.
 ## 2.5
 - Replaced nine skeletal teaching manuals and expanded five component/domain references with derivations, counterexamples, boundaries and worked cases.
 - Added reference index, revised 14-page grass storyboard, structural checker and negative tests, QA evidence schema.

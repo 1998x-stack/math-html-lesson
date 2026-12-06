@@ -1,0 +1,17 @@
+(function(root){
+"use strict";const M=typeof module==="object"&&module.exports?require("./core.js"):root.MathLesson;
+function gcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b){let r=a%b;a=b;b=r}return a}
+function fraction(a,b=1){a=BigInt(a);b=BigInt(b);if(!b)throw RangeError("zero denominator");if(b<0n){a=-a;b=-b}let d=gcd(a,b);return {n:a/d,d:b/d}}
+const plus=(a,b)=>fraction(a.n*b.d+b.n*a.d,a.d*b.d),times=(a,b)=>fraction(a.n*b.n,a.d*b.d),divide=(a,b)=>fraction(a.n*b.d,a.d*b.n),value=a=>Number(a.n)/Number(a.d),label=a=>a.d===1n?String(a.n):a.n+"/"+a.d;
+function count(x){if(!Number.isSafeInteger(x)||x<0||x>1000000)throw RangeError("invalid count")}
+function draws(red,blue,replacement=false){count(red);count(blue);let total=red+blue;if(total<(replacement?1:2))throw RangeError("not enough balls");let out=[];for(let first=0;first<2;first++){let counts=[red,blue],n=counts[first];if(!n)continue;let p1=fraction(n,total);if(!replacement)counts[first]--;for(let second=0;second<2;second++){let p2=fraction(counts[second],counts[0]+counts[1]);out.push({first,second,p1,p2,p:times(p1,p2)})}}return out}
+function event(paths,pred){return paths.filter(pred).reduce((s,p)=>plus(s,p.p),fraction(0))}
+function conditional(paths,A,B){let d=event(paths,B);return d.n?divide(event(paths,p=>A(p)&&B(p)),d):null}
+function choose(n,k){count(n);count(k);if(k>n)return 0n;let v=1n;for(let i=1;i<=Math.min(k,n-k);i++)v=v*BigInt(n-i+1)/BigInt(i);return v}
+function binomial(n,success,total=100){count(n);count(success);count(total);if(n>30||!total||success>total)throw RangeError("invalid binomial");return Array.from({length:n+1},(_,k)=>({k,p:fraction(choose(n,k)*BigInt(success)**BigInt(k)*BigInt(total-success)**BigInt(n-k),BigInt(total)**BigInt(n))}))}
+function tree(red,blue,replacement=false,highlight=null,showLeaves=true){let rows=draws(red,blue,replacement),body=M.circle([45,180],5,"#475569")+M.text([45,157],"起点"),colors=["#b45348","#2563eb"],names=["红","蓝"];
+for(let i=0;i<2;i++){let branch=rows.filter(r=>r.first===i);if(!branch.length)continue;let p=[240,90+180*i],c=colors[i];body+=M.line([45,180],p,c,2)+M.text([135,(180+p[1])/2-12],label(branch[0].p1),c)+M.circle(p,5,c)+M.text([240,p[1]-18],names[i],c);
+for(const r of branch){let end=[445,45+90*(i*2+r.second)],on=highlight&&highlight(r),color=on?"#15803d":colors[r.second];body+=M.line(p,end,color,on?5:2)+M.text([343,(p[1]+end[1])/2-10],label(r.p2),color)+M.circle(end,4,color)+M.text([460,end[1]+5],names[i]+names[r.second]+(showLeaves?"  "+label(r.p):""),color,"start",16)}}return M.svg(body,"两次抽球概率树；边为条件概率")}
+function pmf(n,p){if(n>12)throw RangeError("display limit 12");let rows=binomial(n,p),w=540/rows.length,body=M.line([50,310],[600,310])+M.line([50,40],[50,310]);for(let i=0;i<=4;i++){let y=310-i*65;body+=M.line([50,y],[600,y],"#dce5ec",1)+M.text([42,y+4],(i/4).toFixed(2),"#64748b","end",12)}for(let r of rows){let x=50+(r.k+.5)*w,h=260*value(r.p);body+='<rect x="'+M.fmt(x-w*.32)+'" y="'+M.fmt(310-h)+'" width="'+M.fmt(w*.64)+'" height="'+M.fmt(h)+'" fill="#2563eb"/>'+M.text([x,332],r.k)+M.text([x,302-h],value(r.p).toFixed(3),"#263b50","middle",12)}return M.svg(body,"二项分布；纵轴概率0至1")}
+const api={fraction,plus,times,divide,value,label,draws,event,conditional,choose,binomial,tree,pmf};if(typeof module==="object"&&module.exports)module.exports=api;else Object.assign(M,api);
+})(typeof globalThis!=="undefined"?globalThis:this);

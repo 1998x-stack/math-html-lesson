@@ -1,0 +1,7 @@
+window.lesson={title:"概率论 · 从抽球到二项分布",slides:[
+{title:"颜色路径真的等可能吗？",question:"3红2蓝，不放回抽两次，四种颜色顺序概率是否相等？",render:()=>({svg:MathLesson.tree(3,2,false,null,false),caption:"先读每条边的条件概率，再计算整条路径。"}),reveal:["路径概率由条件概率相乘；颜色序列并非等可能微观结果。"]},
+{title:"沿路径相乘",question:"改变红蓝数量，第二次红球的概率如何变化？",controls:[{key:"red",label:"红球",min:1,max:6,step:1,value:3},{key:"blue",label:"蓝球",min:1,max:6,step:1,value:2}],render:s=>({svg:MathLesson.tree(s.red,s.blue,false,r=>r.first===0&&r.second===0),caption:"不放回，第一次结果改变第二次的条件概率。"}),reveal:["原题 RR=3/5×2/4=3/10。"]},
+{title:"互斥路径相加",question:"恰好一红，对应哪些路径？",render:()=>({svg:MathLesson.tree(3,2,false,r=>r.first!==r.second),caption:"绿色突出 RB 与 BR 两条路径。"}),reveal:["恰好一红=3/10+3/10=3/5。"]},
+{title:"条件概率：分母改变",question:"已知恰好一红，第一次为红的概率是多少？",render:()=>({svg:MathLesson.tree(3,2,false,r=>r.first!==r.second),caption:"现在只考察两条绿色路径。"}),reveal:["分母 P(恰一红)=3/5，分子 P(RB)=3/10。","条件概率=(3/10)/(3/5)=1/2。"]},
+{title:"放回与独立性",question:"比较放回和不放回的第二层概率。",controls:[{key:"replace",label:"放回：0否，1是",min:0,max:1,step:1,value:0}],render:s=>({svg:MathLesson.tree(3,2,Boolean(s.replace)),caption:s.replace?"每次成功概率相同，且独立。":"第一抽改变剩余组成。"}),reveal:["放回 RR=9/25；不放回 RR=3/10。"]},
+{title:"独立重复试验的分布",question:"改变成功率，分布重心向哪里移动？",controls:[{key:"p",label:"成功概率（%）",min:0,max:100,step:5,value:50},{key:"n",label:"重复次数",min:1,max:12,step:1,value:4}],render:s=>({svg:MathLesson.pmf(s.n,s.p),caption:"固定纵轴0–1；期望="+(s.n*s.p/100).toFixed(2)}),reveal:["二项分布要求固定次数、独立试验、同一成功率。n=4,p=1/2 时概率依次为1,4,6,4,1除以16。"]}]};

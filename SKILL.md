@@ -135,3 +135,6 @@ python scripts/browser_check.py /path/to/lesson.html --out /tmp/lesson-qa
 
 ### V2.1 高中空间几何
 遇到立体几何、空间向量、点线面关系、二面角、异面直线或动点最值，必须读取 `references/11-spatial-geometry.md`。组件 `spatial.js`，案例 `examples/spatial.html`。屏幕投影不作真值依据；明确垂足、法向量、半平面与可行域。
+
+### V2.2 高中概率论
+读取 `references/12-probability.md`；使用 `probability.js` 和 `examples/probability.html`。明确抽样机制、等可能性、条件概率与独立性。精确计算优先；树枝概率与路径概率不可混用。

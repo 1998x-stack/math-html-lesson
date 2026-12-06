@@ -8,7 +8,7 @@ function validate(n,depth=0){
  if(depth>32||!Array.isArray(n)||typeof n[0]!=='string')throw TypeError('invalid MathML node');
  const [tag,...args]=n;
  if(tokens.has(tag)){if(args.length!==1||typeof args[0]!=='string'||!args[0].trim())throw TypeError('invalid token');return true}
- const a=arity[tag];if(!a||args.length<a[0]||args.length>a[1])throw TypeError('invalid MathML tag or arity: '+tag);
+ const a=Object.prototype.hasOwnProperty.call(arity,tag)?arity[tag]:null;if(!a||args.length<a[0]||args.length>a[1])throw TypeError('invalid MathML tag or arity: '+tag);
  if(tag==='mtable'&&args.some(x=>x?.[0]!=='mtr')||tag==='mtr'&&args.some(x=>x?.[0]!=='mtd'))throw TypeError('invalid table nesting');
  args.forEach(c=>validate(c,depth+1));return true;
 }

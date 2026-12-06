@@ -129,3 +129,6 @@ python scripts/browser_check.py /path/to/lesson.html --out /tmp/lesson-qa
 面积不同先统一、时间不同找差量、找原有量、还原整体。将教学逻辑放在前面，代码与视觉均为其服务。实际课件14页、答案42头、每5天8份、原有12份/公顷。参考案例只是一种实现，不是通用模板的页数和配色硬约束。
  
 > 仓库迁移说明见 BASELINE.md；原 QA 为历史记录，当前脚本为精简版 smoke gate。
+
+## V2 原生组件路由
+先读 `references/10-component-contract.md`。使用 `assets/components/core.js` + 所需领域组件，`assets/templates/interactive-deck.html`，`scripts/build_lesson.py` 生成单文件。示例见 `examples/component-intro.html`。保留 V1 模板供旧课件使用。禁止由绘图推断证明；每个互动实验必须与数学账本一致。

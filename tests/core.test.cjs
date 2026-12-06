@@ -1,0 +1,13 @@
+const assert=require("node:assert/strict");const M=require("../assets/components/core.js"),B=require("../assets/components/basic.js");
+assert.deepEqual(M.project([3,4],[1,0]),[3,0]);
+assert.equal(M.dot([0,4],[1,0]),0);
+assert.deepEqual(M.cross([1,0,0],[0,1,0]),[0,0,1]);
+assert.throws(()=>M.project([1,2],[0,0]),RangeError);
+assert.deepEqual(B.movingPoint([0,0],[4,2],.5),[2,1]);
+assert.throws(()=>B.movingPoint([0,0],[4,2],2),RangeError);
+const v=M.axes([-2,2],[-2,2]);assert.equal(v.map([1,0])[0]-v.map([0,0])[0],v.map([0,0])[1]-v.map([0,1])[1]);
+assert.equal(M.esc("<script>"),"&lt;script&gt;");
+assert.match(B.segmentBars([{label:"A",parts:[{value:2}]}]),/<svg/);
+assert.match(B.triangle([0,3],[-3,0],[3,0],.5),/<svg/);
+assert.deepEqual(B.decomposition([3,4],[1,0]).perpendicular,[0,4]);
+console.log("11 core assertions passed");

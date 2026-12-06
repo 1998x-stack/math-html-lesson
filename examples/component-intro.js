@@ -1,0 +1,4 @@
+window.lesson={title:"数学可视化组件 · 入门",slides:[
+{title:"相同单位，才能比较",question:"两条线段的差量在哪里？",intro:"每一份使用同样的长度。",render:()=>({svg:MathLesson.segmentBars([{label:"A",parts:[{value:6,label:"6"}]},{label:"B",parts:[{value:6,label:"6"},{value:3,label:"3",color:"#efbd62"}]}]),caption:"公共比例尺；黄色是额外部分。"}),reveal:["B 比 A 多 3 份。"]},
+{title:"动点不改变所在的边",question:"移动 P，观察 AP 的位置。",controls:[{key:"t",label:"P在BC上的比例",min:0,max:1,step:.05,value:.5}],render:({t})=>({svg:MathLesson.triangle([0,3],[-3,0],[3,0],t),caption:"P 始终位于 BC 上。"}),reveal:["t=0 对应 B，t=1 对应 C。"]},
+{title:"向量的正交分解",question:"改变纵向分量，哪部分不变？",controls:[{key:"y",label:"纵向分量",min:-3,max:3,step:.5,value:2}],render:({y})=>({svg:MathLesson.decomposition([3,y],[1,0]).svg,caption:"蓝色原向量，绿色投影，橙色垂直分量。"}),reveal:["沿 x 轴的投影始终为 (3,0)。"]}]};

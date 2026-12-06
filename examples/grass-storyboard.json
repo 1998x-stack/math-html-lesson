@@ -1,0 +1,224 @@
+{
+  "title": "三块草地的秘密",
+  "slides": [
+    {
+      "id": "grass-1",
+      "title": "读题",
+      "goal": "读题",
+      "entry": "题面",
+      "question": "为什么这样计算？",
+      "visual": "面积格或时间线段",
+      "reveal": [
+        "先预测",
+        "再揭晓"
+      ],
+      "exit": "读题",
+      "teacher": "要求学生解释单位",
+      "dependencies": []
+    },
+    {
+      "id": "grass-2",
+      "title": "面积不同",
+      "goal": "面积不同",
+      "entry": "前一页结论",
+      "question": "为什么这样计算？",
+      "visual": "面积格或时间线段",
+      "reveal": [
+        "先预测",
+        "再揭晓"
+      ],
+      "exit": "面积不同",
+      "teacher": "要求学生解释单位",
+      "dependencies": [
+        "grass-1"
+      ]
+    },
+    {
+      "id": "grass-3",
+      "title": "第一块归一",
+      "goal": "第一块归一",
+      "entry": "前一页结论",
+      "question": "为什么这样计算？",
+      "visual": "面积格或时间线段",
+      "reveal": [
+        "先预测",
+        "再揭晓"
+      ],
+      "exit": "第一块归一",
+      "teacher": "要求学生解释单位",
+      "dependencies": [
+        "grass-2"
+      ]
+    },
+    {
+      "id": "grass-4",
+      "title": "第二块归一",
+      "goal": "第二块归一",
+      "entry": "前一页结论",
+      "question": "为什么这样计算？",
+      "visual": "面积格或时间线段",
+      "reveal": [
+        "先预测",
+        "再揭晓"
+      ],
+      "exit": "第二块归一",
+      "teacher": "要求学生解释单位",
+      "dependencies": [
+        "grass-3"
+      ]
+    },
+    {
+      "id": "grass-5",
+      "title": "比较差量",
+      "goal": "比较差量",
+      "entry": "前一页结论",
+      "question": "为什么这样计算？",
+      "visual": "面积格或时间线段",
+      "reveal": [
+        "先预测",
+        "再揭晓"
+      ],
+      "exit": "比较差量",
+      "teacher": "要求学生解释单位",
+      "dependencies": [
+        "grass-4"
+      ]
+    },
+    {
+      "id": "grass-6",
+      "title": "5天周期",
+      "goal": "5天周期",
+      "entry": "前一页结论",
+      "question": "为什么这样计算？",
+      "visual": "面积格或时间线段",
+      "reveal": [
+        "先预测",
+        "再揭晓"
+      ],
+      "exit": "5天周期",
+      "teacher": "要求学生解释单位",
+      "dependencies": [
+        "grass-5"
+      ]
+    },
+    {
+      "id": "grass-7",
+      "title": "原有量",
+      "goal": "原有量",
+      "entry": "前一页结论",
+      "question": "为什么这样计算？",
+      "visual": "面积格或时间线段",
+      "reveal": [
+        "先预测",
+        "再揭晓"
+      ],
+      "exit": "原有量",
+      "teacher": "要求学生解释单位",
+      "dependencies": [
+        "grass-6"
+      ]
+    },
+    {
+      "id": "grass-8",
+      "title": "80天供草",
+      "goal": "80天供草",
+      "entry": "前一页结论",
+      "question": "为什么这样计算？",
+      "visual": "面积格或时间线段",
+      "reveal": [
+        "先预测",
+        "再揭晓"
+      ],
+      "exit": "80天供草",
+      "teacher": "要求学生解释单位",
+      "dependencies": [
+        "grass-7"
+      ]
+    },
+    {
+      "id": "grass-9",
+      "title": "还原24公顷",
+      "goal": "还原24公顷",
+      "entry": "前一页结论",
+      "question": "为什么这样计算？",
+      "visual": "面积格或时间线段",
+      "reveal": [
+        "先预测",
+        "再揭晓"
+      ],
+      "exit": "还原24公顷",
+      "teacher": "要求学生解释单位",
+      "dependencies": [
+        "grass-8"
+      ]
+    },
+    {
+      "id": "grass-10",
+      "title": "平均分",
+      "goal": "平均分",
+      "entry": "前一页结论",
+      "question": "为什么这样计算？",
+      "visual": "面积格或时间线段",
+      "reveal": [
+        "先预测",
+        "再揭晓"
+      ],
+      "exit": "平均分",
+      "teacher": "要求学生解释单位",
+      "dependencies": [
+        "grass-9"
+      ]
+    },
+    {
+      "id": "grass-11",
+      "title": "验算",
+      "goal": "验算",
+      "entry": "前一页结论",
+      "question": "为什么这样计算？",
+      "visual": "面积格或时间线段",
+      "reveal": [
+        "先预测",
+        "再揭晓"
+      ],
+      "exit": "验算",
+      "teacher": "要求学生解释单位",
+      "dependencies": [
+        "grass-10"
+      ]
+    },
+    {
+      "id": "grass-12",
+      "title": "互动",
+      "goal": "互动",
+      "entry": "前一页结论",
+      "question": "为什么这样计算？",
+      "visual": "面积格或时间线段",
+      "reveal": [
+        "先预测",
+        "再揭晓"
+      ],
+      "exit": "互动",
+      "teacher": "要求学生解释单位",
+      "dependencies": [
+        "grass-11"
+      ]
+    },
+    {
+      "id": "grass-13",
+      "title": "总结",
+      "goal": "总结",
+      "entry": "前一页结论",
+      "question": "为什么这样计算？",
+      "visual": "面积格或时间线段",
+      "reveal": [
+        "先预测",
+        "再揭晓"
+      ],
+      "exit": "总结",
+      "teacher": "要求学生解释单位",
+      "dependencies": [
+        "grass-12"
+      ]
+    }
+  ]
+}

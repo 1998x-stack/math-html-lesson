@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.6
+- Native MathML AST rendering and explicit formula authoring contract; inline build integration.
+- Page-local Ink engine with pointer mode, pen colors, eraser, undo/redo/clear, local storage fallback and JSON export.
+- Recording workflow, gotchas and MathML structural tests. Existing examples remain archived.
 ## 2.5.1
 - Added mandatory gotchas knowledge base, final-page transfer exercise contract and corresponding pedagogy/QA rules.
 - Added optional storyboard role field for backward compatibility; new deck authors must mark final practice.

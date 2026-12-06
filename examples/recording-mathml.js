@@ -1,0 +1,4 @@
+const n=(x)=>['mn',String(x)],i=(x)=>['mi',x],o=(x)=>['mo',x],r=(...x)=>['mrow',...x],f=(x,y)=>['mfrac',x,y],sq=(x)=>['msqrt',x],pow=(x,y)=>['msup',x,y],m=(math,label,block=false)=>({math,label,block});
+window.lesson={id:'recording-demo-v26',title:'录课模式 · 原生 MathML',slides:[
+{title:'分数与根式需要真实结构',question:['比较 ',m(f(n(1),sq(n(2))),'1/√2'),' 与 ',m(f(sq(n(2)),n(2)),'√2/2'),'。它们相等吗？'],render:()=>({svg:MathLesson.segmentBars([{label:'A',parts:[{value:2}]},{label:'B',parts:[{value:1},{value:1}]}]),caption:'示意：等价表达应对应相同的量。'}),reveal:[[m(r(f(n(1),sq(n(2))),o('='),f(sq(n(2)),n(2))),'1/√2=√2/2',true)],'分子分母同乘非零的 √2，值不变。']},
+{title:'独立练习',role:'practice',question:['将 ',m(f(n(3),sq(n(5))),'3/√5'),' 的分母有理化。'],reveal:[['提示：分子分母同乘 ',m(sq(n(5)),'√5'),'。'],[m(r(f(n(3),sq(n(5))),o('='),f(r(n(3),sq(n(5))),n(5))),'3/√5=3√5/5',true)]]}]};

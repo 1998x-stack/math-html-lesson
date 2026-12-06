@@ -9,7 +9,7 @@ description: 将用户提供的数学题（文字、截图、讲义、试卷）�
 
 不是将答案切成若干页，而是把一个学生尚未理解的问题，设计为一段可暂停、可提问、可操作、逐步获得洞见的学习过程。以学生的认知状态为中心，以数学正确性为硬门槛，以视觉证据代替装饰。
 
-**默认交付**：一个单文件 `lesson.html`，可直接浏览器打开，适用于本地离线和 GitHub Pages；具备逐页导航、分步揭晓、进度、目录、键盘操作、全屏和响应式布局。附一份简短 `QA` 报告（实际检查结果及未检项）。如果使用现有课件为素材，保留原始示例，不在原件上覆盖。根据任务可额外提供 `storyboard.json`、预览图、教师讲稿；不擅自创建 PPTX、发布仓库或联网依赖。
+**默认交付**：一个单文件 `lesson.html`，可直接浏览器打开，适用于本地离线和 GitHub Pages；具备逐页导航、分步揭晓、进度、目录、键盘操作、全屏、原生 MathML、逐页批注和响应式布局。附一份简短 `QA` 报告（实际检查结果及未检项）。如果使用现有课件为素材，保留原始示例，不在原件上覆盖。根据任务可额外提供 `storyboard.json`、预览图、教师讲稿；不擅自创建 PPTX、发布仓库或联网依赖。
 
 **最高优先级**：用户明确的学段、禁用解法、题目限制、语言、输出格式。其次是数学严谨性、课堂可用性、可访问性、美观。小学不列方程时，禁止未知数建模、方程组、函数式推导、导数和用这些方法变相解释。等号连接已知数的算式允许；内部程序计算不等于学生解法。初高中仍从直观推理起步，是否采用代数按要求决定。不得把教师拓展方法混入学生必学路径。
 
@@ -82,7 +82,7 @@ description: 将用户提供的数学题（文字、截图、讲义、试卷）�
 
 ### F. Implement：实现单文件 HTML
 
-根据需要以静态 `assets/templates/deck.html` 或数据驱动 `assets/templates/interactive-deck.html` 为骨架，替换标题、所有示例页和互动逻辑。保持 `<section class="slide" data-title="...">`、`.reveal` + `data-step`、`id=prev/next/counter/progress/directory` 约定，或同步更新测试契约。使用语义 HTML、CSS 自定义变量、SVG viewBox、原生 JS；不引入 CDN、远程字体、远程脚本、网络请求。数学式用 HTML/Unicode 或内联 SVG；若复杂公式必须引入离线可用的本地资源并说明。
+根据需要以静态 `assets/templates/deck.html` 或数据驱动 `assets/templates/interactive-deck.html` 为骨架，替换标题、所有示例页和互动逻辑。保持 `<section class="slide" data-title="...">`、`.reveal` + `data-step`、`id=prev/next/counter/progress/directory` 约定，或同步更新测试契约。使用语义 HTML、CSS 自定义变量、SVG viewBox、原生 JS；不引入 CDN、远程字体、远程脚本、网络请求。数学式默认使用原生 Presentation MathML（复杂公式必须结构化）；普通文字与短 SVG 标签可用 Unicode，禁止仅用线性斜杠/Unicode代替复杂公式。使用 `references/15-mathml-rendering.md` 与 `assets/components/mathml.js`。
 
 - 下一步：当前页先揭晓同组内容，再翻页。上一步逆向恢复；目录跳转明确是否保留历史状态；Home/End定义清楚。
 - `data-step` 同值的多个元素同一次揭晓；拒绝嵌套 reveal，避免一层隐藏另一层；未揭晓元素不可聚焦/不可被辅助技术读取。
@@ -157,3 +157,9 @@ python scripts/browser_check.py /path/to/lesson.html --out /tmp/lesson-qa
 ## V2.5.1 经验反馈与结尾练习（新课件硬约束）
 
 必读 `references/gotchas.md`，按相关 ID 预防错误；生成后将实际失败、根因、修复与回归沉淀回经验库（仅在用户授权修改仓库时提交）。所有新课件最后一页必须有同类独立习题，学生先尝试，提示和答案逐次揭晓；使用 `role: practice`，DOM 可采用 `data-role="practice"`。先验算变式的存在性、唯一性或完整分类。历史示例保留，重制时遵循新规范。
+
+## V2.6 录课模式与 MathML（新课件默认）
+
+必读 `references/15-mathml-rendering.md`、`references/16-ink-annotation.md`。使用 `scripts/build_lesson.py` 默认内联 MathML AST renderer、Ink JS/CSS。对自定义静态课件同样内联并在页生成后 mount。保留原题数学语义，不猜斜杠优先级；新复杂公式使用明确 AST/原生 MathML。鼠标模式与画笔独立，逐页保存、撤销重做、清页、JSON导出；本地存储不可用时降级。末页仍是独立练习，原先数学与教学门禁不变。
+
+新增验收：逐揭晓检查 MathML 命名空间、结构、实际尺寸与溢出；真实笔迹、撤销/重做、清页、翻页恢复、鼠标穿透、键盘冲突；移动端/刷新/导出/全屏按实际证据报告。不要将旧例原件已归档解释为已经升级，也不要宣称录屏已内置。

@@ -8,8 +8,11 @@ a=p.parse_args();root=Path(__file__).resolve().parents[1]
 template=(root/"assets/templates/interactive-deck.html").read_text(encoding="utf-8")
 libs="\n".join((root/"assets/components"/(n+".js")).read_text(encoding="utf-8") for n in a.components)
 lesson=Path(a.lesson).read_text(encoding="utf-8")
-if "</script" in (libs+lesson).lower():raise ValueError("literal closing script tag")
-for marker,data in [("/*__LIBRARY__*/",libs),("/*__LESSON__*/",lesson)]:
+ink=(root/"assets/components/ink.js").read_text(encoding="utf-8")
+mathml=(root/"assets/components/mathml.js").read_text(encoding="utf-8")
+css=(root/"assets/components/ink.css").read_text(encoding="utf-8")
+if "</script" in (libs+lesson+ink+mathml).lower():raise ValueError("literal closing script tag")
+for marker,data in [("/*__LIBRARY__*/",libs),("/*__LESSON__*/",lesson),("/*__MATHML__*/",mathml),("/*__INK__*/",ink),("/*__INK_CSS__*/",css)]:
  assert template.count(marker)==1
  template=template.replace(marker,data)
 out=Path(a.output);out.parent.mkdir(parents=True,exist_ok=True);out.write_text(template,encoding="utf-8")

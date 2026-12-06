@@ -132,3 +132,6 @@ python scripts/browser_check.py /path/to/lesson.html --out /tmp/lesson-qa
 
 ## V2 原生组件路由
 先读 `references/10-component-contract.md`。使用 `assets/components/core.js` + 所需领域组件，`assets/templates/interactive-deck.html`，`scripts/build_lesson.py` 生成单文件。示例见 `examples/component-intro.html`。保留 V1 模板供旧课件使用。禁止由绘图推断证明；每个互动实验必须与数学账本一致。
+
+### V2.1 高中空间几何
+遇到立体几何、空间向量、点线面关系、二面角、异面直线或动点最值，必须读取 `references/11-spatial-geometry.md`。组件 `spatial.js`，案例 `examples/spatial.html`。屏幕投影不作真值依据；明确垂足、法向量、半平面与可行域。

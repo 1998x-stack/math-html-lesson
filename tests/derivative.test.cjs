@@ -1,0 +1,4 @@
+const assert=require("node:assert/strict"),D=require("../assets/components/derivative.js");const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8);
+for(let x of [-2,-1,0,1,2])for(let h of [-1,-.1,.1,1]){near(D.secant(t=>t*t,x,h),2*x+h);near(D.secantGraph(x,h).slope,2*x+h);assert.doesNotMatch(D.secantGraph(x,h).svg,/NaN|Infinity/)}
+for(let x of [-2,0,2]){near(D.tangent(t=>t*t,t=>2*t,x).slope,2*x);near(D.secantGraph(x,0).slope,2*x)}
+assert.deepEqual(D.cubicSign(-1).signs,[1]);assert.deepEqual(D.cubicSign(0).extrema,[]);assert.deepEqual(D.cubicSign(1).signs,[1,-1,1]);near(D.cubicExtrema(1,-2,2).min,-2/3);near(D.cubicExtrema(1,-2,2).max,2/3);assert.deepEqual(D.cubicExtrema(1,0,0).points,[{x:0,y:0}]);for(let a of [-2,0,.25,1,4]){assert.doesNotMatch(D.cubicGraph(a),/NaN|Infinity/);assert.doesNotMatch(D.cubicGraph(a,true),/NaN|Infinity/);assert.doesNotMatch(D.signStrip(a),/NaN|Infinity/)}assert.throws(()=>D.secant(t=>t*t,0,0),RangeError);console.log("derivative checks passed");

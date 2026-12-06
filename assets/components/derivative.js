@@ -1,0 +1,15 @@
+(function(root){
+"use strict";const M=typeof module==="object"&&module.exports?require("./core.js"):root.MathLesson,F=typeof module==="object"&&module.exports?require("./functions.js"):M;
+function secant(fn,x,h,intervals=F.all){M.num(x);M.num(h);if(!h)throw RangeError("h=0 is a tangent limit, not a secant");if(!F.inDomain(x,intervals)||!F.inDomain(x+h,intervals))throw RangeError("outside domain");return M.num((M.num(fn(x+h))-M.num(fn(x)))/h)}
+function tangent(fn,df,x,intervals=F.all){if(!F.inDomain(x,intervals))throw RangeError("outside domain");let y=M.num(fn(x)),slope=M.num(df(x));return {x,y,slope,fn:t=>y+slope*(t-x)}}
+function cubic(a=1){M.num(a);return {fn:x=>x**3/3-a*x,df:x=>x*x-a,intervals:F.all}}
+function cubicSign(a){M.num(a);if(a<0)return {critical:[],signs:[1],extrema:[]};if(a===0)return {critical:[0],signs:[1,1],extrema:[]};let r=Math.sqrt(a);return {critical:[-r,r],signs:[1,-1,1],extrema:[{x:-r,type:"max"},{x:r,type:"min"}]}}
+function cubicExtrema(a,lo,hi){M.num(lo);M.num(hi);if(lo>hi)throw RangeError("invalid interval");let c=cubic(a),xs=[...new Set([lo,hi,...cubicSign(a).critical.filter(x=>x>lo&&x<hi)])],points=xs.map(x=>({x,y:c.fn(x)})),min=Math.min(...points.map(p=>p.y)),max=Math.max(...points.map(p=>p.y));return {points,min,max}}
+function secantGraph(x,h){let f=t=>t*t,curves=[F.parabola(1,0,0)],points=[{xy:[x,f(x)],label:"P"}],slope;
+if(h===0){let t=tangent(f,t=>2*t,x);slope=t.slope;curves.push({fn:t.fn,intervals:F.all,color:"#d97706"});}else{slope=secant(f,x,h);curves.push({fn:t=>f(x)+slope*(t-x),intervals:F.all,color:"#d97706"});points.push({xy:[x+h,f(x+h)],label:"Q"})}
+return {slope,svg:F.graph({curves,points,xlim:[-4,4],ylim:[-2,9],label:h===0?"抛物线切线":"抛物线割线"})}}
+function cubicGraph(a,derivative=false){let c=cubic(a),model=cubicSign(a),fn=derivative?c.df:c.fn;return F.graph({curves:[{fn,intervals:F.all,color:derivative?"#d97706":"#2563eb"}],xlim:[-4,4],ylim:[-6,6],points:model.critical.map(x=>({xy:[x,fn(x)]}))})}
+function signStrip(a){let s=cubicSign(a),body=M.line([60,120],[580,120],"#64748b",2),xs=s.critical.length===2?[215,425]:s.critical.length===1?[320]:[],bounds=[60,...xs,580];for(let i=0;i<s.signs.length;i++){let x=(bounds[i]+bounds[i+1])/2,positive=s.signs[i]>0;body+=M.text([x,82],positive?"f′>0":"f′<0",positive?"#15803d":"#b45348","middle",18)+M.text([x,167],positive?"递增 ↗":"递减 ↘",positive?"#15803d":"#b45348","middle",18)}
+xs.forEach((x,i)=>{body+=M.circle([x,120],5,"#d97706")+M.text([x,142],M.fmt(s.critical[i]),"#263b50","middle",14)+M.text([x,205],s.extrema[i]?s.extrema[i].type==="max"?"极大值点":"极小值点":"驻点，非极值","#263b50","middle",14)});return M.svg(body,"导数符号表；零点两侧符号决定单调性与极值",640,240)}
+const api={secant,tangent,cubic,cubicSign,cubicExtrema,secantGraph,cubicGraph,signStrip};if(typeof module==="object"&&module.exports)module.exports=api;else Object.assign(M,api);
+})(typeof globalThis!=="undefined"?globalThis:this);

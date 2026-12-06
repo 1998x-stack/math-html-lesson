@@ -141,3 +141,6 @@ python scripts/browser_check.py /path/to/lesson.html --out /tmp/lesson-qa
 
 ### V2.3 高中函数
 读取 `references/13-functions.md`；使用 `functions.js` 和 `examples/functions.html`。定义域和分段开闭先于图像，采样不作证明，临界参数必须单独分析。
+
+### V2.4 高中导数
+读取 `references/14-derivative.md`；使用 `functions.js` + `derivative.js`、`examples/derivative.html`。差商极限、驻点变号、闭区间端点、参数退化及恒成立量词均需单独验收。

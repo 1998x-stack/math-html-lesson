@@ -6,7 +6,7 @@
 
 数学题 → 严谨推理 → 教学分镜 → 数学可视化 → 单文件 HTML
 
-![Version](https://img.shields.io/badge/version-2.6-17664d)
+![Version](https://img.shields.io/badge/version-2.7-17664d)
 ![Runtime](https://img.shields.io/badge/runtime-HTML%20%2B%20SVG%20%2B%20JS-2563eb)
 ![Offline](https://img.shields.io/badge/lessons-offline%20ready-64748b)
 
@@ -66,6 +66,10 @@ flowchart LR
 The reference library is now a set of worked teaching manuals rather than short summaries. Start at [Reference index](references/README.md). The new high-school material covers the difference between potential bounds and constrained extrema, oriented dihedral angles, exact conditional probabilities and Bayes tables, restricted-domain root counts, parameter critical points, strict inequalities and quantifiers. New examples in references are teaching/derivation examples; not all are packaged as interactive components.
 
 The revised [14-page grass storyboard](examples/grass-storyboard.json) matches archived page titles and includes distinct questions, misconception checks, and exit criteria. The original HTML is preserved; the storyboard documents recommended repairs, not a claim that the old HTML has been redrawn. [V2.5 audit](qa/v2.5-reference-audit.md) · [Domain review](qa/v2.5-domain-review.md) · [V2.5 validation](qa/v2.5-validation.md).
+
+## V2.7 — Ink 2.0 reliability
+
+Idempotent mount, safe interruption handling, frame-coalesced pointer redraw, hidden canvas buffer release, bounded backing store, validated JSON import/export and page-title-aware storage identity. Legacy v1 exports may be explicitly imported into the matching lesson; existing v1 storage is retained but not automatically migrated. Read [Ink 2.0 QA](qa/v2.7-ink.md) for actual test scope and unresolved limits. Run `python scripts/test_ink_browser.py` after installing Playwright and Chromium. This is a regression suite, not a physical-device or recording certification.
 
 ## V2.6 — Recording-ready + Native MathML
 

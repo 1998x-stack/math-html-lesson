@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.7
+- Ink 2.0: idempotent mount, stroke lifecycle, frame-coalesced redraw, bounded canvas and history, versioned identity and validated JSON import.
+- Browser regression suite and evidence; v1 local data retained but not silently migrated.
 ## 2.6
 - Native MathML AST rendering and explicit formula authoring contract; inline build integration.
 - Page-local Ink engine with pointer mode, pen colors, eraser, undo/redo/clear, local storage fallback and JSON export.

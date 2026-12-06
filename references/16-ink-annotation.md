@@ -20,3 +20,14 @@ assets/components/ink.js + ink.css 由 build_lesson.py 自动内联。页面构�
 
 ## 验收
 每课测试真实指针轨迹、撤销/重做、清页与撤销清页、页间隔离、返回恢复、pointer 模式下原有导航/滑块、全屏、触屏和键盘输入冲突。检查原生 MathML 不因 canvas 尺寸改变或遮挡失效。测试保存/刷新及导出，无法验证的环境注明；截图应显示实际笔迹。保存开关、导入、每页 PNG、压力感应为后续可选功能，未实现不宣称。
+
+## Ink 2.0 (V2.7): superseding v1 details
+
+### Lifecycle and rendering
+One WeakMap mount per stage. The same call returns the same API; a second call does not add canvases or listeners. Pointer down starts an operation; move samples coalesced events or the event itself, then requests at most one scheduled redraw per animation frame. Pointer up adds the endpoint and finalizes; mode switches, history actions, page changes, blur and pagehide release pointer capture and persist the current stroke. Cancel/lost capture finalize the partial stroke. Old visible backing buffers are released to 1×1 when navigating away; history remains. Canvas sizing caps each side near 4096 pixels and area near 8 million pixels (rounding may add a few pixels). Redraw still replays the active page history; this is not an incremental raster cache or measured FPS guarantee. Existing stroke coordinates remain width-normalized; cross-layout reflow still shifts relative alignment. Use fixed recording viewport.
+
+### Snapshot and migration
+Version 2 JSON: {version:2,id,titles,pages}; titles must match the exact ordered page titles; id must be stable and unique. Storage key includes a hash of id and ordered titles; do not rely on a hash as a security boundary (the full identity is validated). A version 1 export can be imported explicitly when id and page count match, but old v1 data lacks titles so manual page matching is required. No automatic migration of v1 localStorage; keep old HTML and export before upgrade. Import validates payload before replacement, requires user confirmation, clears redo stacks; cancel or rejection does not replace history. Import is local; no network. Export contains done operations only, not redo. Local storage quota/error falls back to in-memory and reports status. Simultaneous tabs do not merge histories. Use one editing tab.
+
+### Limits
+Up to 2,000 operations/page, 10,000 samples/stroke, 100,000 samples/deck (including redo), and 4 MB import bytes / 4 million serialized storage characters. These are protective limits, not a guarantee that every maximum-size drawing fits localStorage or import size. Large histories can hit a limit; export early, undo operations or use a fresh lesson version. No pressure sensitivity, PNG import/export, auto-recording, conflict merging, or general responsive ink anchoring. Tests must include duplicate mount, empty getCoalescedEvents, pointerup endpoint, interruption, v2 import matching, rejected import and storage denial. Full real file/HTTP persistence, Safari and physical Mac input remain separate gates.

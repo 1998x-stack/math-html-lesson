@@ -163,3 +163,7 @@ python scripts/browser_check.py /path/to/lesson.html --out /tmp/lesson-qa
 必读 `references/15-mathml-rendering.md`、`references/16-ink-annotation.md`。使用 `scripts/build_lesson.py` 默认内联 MathML AST renderer、Ink JS/CSS。对自定义静态课件同样内联并在页生成后 mount。保留原题数学语义，不猜斜杠优先级；新复杂公式使用明确 AST/原生 MathML。鼠标模式与画笔独立，逐页保存、撤销重做、清页、JSON导出；本地存储不可用时降级。末页仍是独立练习，原先数学与教学门禁不变。
 
 新增验收：逐揭晓检查 MathML 命名空间、结构、实际尺寸与溢出；真实笔迹、撤销/重做、清页、翻页恢复、鼠标穿透、键盘冲突；移动端/刷新/导出/全屏按实际证据报告。不要将旧例原件已归档解释为已经升级，也不要宣称录屏已内置。
+
+## V2.7 Ink 2.0 lifecycle and recording reliability
+
+Use the shared ink.js rather than a per-deck fork. Mount is idempotent per stage; pointer mode, toolbar actions, navigation, blur and pagehide finalize the current stroke. Read the versioned persistence, import and resource limits in references/16-ink-annotation.md. Verify page-local ink, actual pointer strokes, interrupted strokes, clear/undo/redo, MathML and slider compatibility, storage denial, export/import roundtrip, invalid import rejection, and duplicate mount. Legacy v1 local storage is not silently migrated; export from the old deck and explicitly import into the matching new deck. Do not claim a full recording or device test without evidence. Run scripts/test_ink_browser.py against a freshly built recording example; distinguish inline storage-shim tests from real file/HTTP storage tests.

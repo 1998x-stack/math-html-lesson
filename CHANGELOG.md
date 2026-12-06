@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.5
+- Replaced nine skeletal teaching manuals and expanded five component/domain references with derivations, counterexamples, boundaries and worked cases.
+- Added reference index, revised 14-page grass storyboard, structural checker and negative tests, QA evidence schema.
+- Preserved archived HTML and existing component interfaces; full browser and classroom review remain pending.
 ## 2.4
 - Analytic secant/tangent examples, cubic sign and closed-interval extrema, six-slide derivative lesson.
 ## 2.3

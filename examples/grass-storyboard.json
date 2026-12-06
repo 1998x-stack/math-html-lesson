@@ -1,224 +1,292 @@
 {
   "title": "三块草地的秘密",
+  "version": "2.5",
+  "status": "revised design aligned to historical page titles; archived HTML not modified",
+  "audience": "小学奥数，不列方程",
   "slides": [
     {
       "id": "grass-1",
-      "title": "读题",
-      "goal": "读题",
-      "entry": "题面",
-      "question": "为什么这样计算？",
-      "visual": "面积格或时间线段",
+      "title": "三块草地的秘密",
+      "goal": "辨认面积与时间是两种不同的变量",
+      "entry": "题意情境",
+      "question": "这三块草地有什么不同？",
+      "visual": "5、15、24个等单位面积格；不显示牛数答案",
       "reveal": [
-        "先预测",
-        "再揭晓"
+        "明确本题比较草地的面积和吃草的时间"
       ],
-      "exit": "读题",
-      "teacher": "要求学生解释单位",
-      "dependencies": []
+      "exit": "需要同时考虑草地面积与生长时间",
+      "teacher": "让学生指出5、15、24的单位",
+      "misconception": "读成草的份数",
+      "successCriterion": "能区分公顷和食量",
+      "dependencies": [],
+      "visualMode": "schematic"
     },
     {
       "id": "grass-2",
-      "title": "面积不同",
-      "goal": "面积不同",
-      "entry": "前一页结论",
-      "question": "为什么这样计算？",
-      "visual": "面积格或时间线段",
+      "title": "读懂题目",
+      "goal": "能复述两组已知与一个待求条件",
+      "entry": "已识别面积和时间",
+      "question": "哪些条件已经知道？哪一项待求？",
+      "visual": "三个面积与牛数/天数的条件卡",
       "reveal": [
-        "先预测",
-        "再揭晓"
+        "5公顷、10头、30天；15公顷、28头、45天",
+        "24公顷、80天、牛数未知"
       ],
-      "exit": "面积不同",
-      "teacher": "要求学生解释单位",
+      "exit": "锁定三组条件",
+      "teacher": "检查10头、28头、80天是否混淆",
+      "misconception": "把80天当80头",
+      "successCriterion": "准确复述三组条件",
       "dependencies": [
         "grass-1"
-      ]
+      ],
+      "visualMode": "exact"
     },
     {
       "id": "grass-3",
-      "title": "第一块归一",
-      "goal": "第一块归一",
-      "entry": "前一页结论",
-      "question": "为什么这样计算？",
-      "visual": "面积格或时间线段",
+      "title": "面积不同，不能直接比",
+      "goal": "解释两种总供给不可直接相减求生长量",
+      "entry": "两组条件已知",
+      "question": "1260−300能直接表示多长出的草吗？",
+      "visual": "5公顷与15公顷的等格面积对比",
       "reveal": [
-        "先预测",
-        "再揭晓"
+        "面积和时间都不同，先统一面积"
       ],
-      "exit": "第一块归一",
-      "teacher": "要求学生解释单位",
+      "exit": "比较前须控制面积",
+      "teacher": "追问若时间相同但面积不同，总量会相同吗",
+      "misconception": "把960份全当新增草",
+      "successCriterion": "说出至少两个变化量",
       "dependencies": [
         "grass-2"
-      ]
+      ],
+      "visualMode": "exact"
     },
     {
       "id": "grass-4",
-      "title": "第二块归一",
-      "goal": "第二块归一",
-      "entry": "前一页结论",
-      "question": "为什么这样计算？",
-      "visual": "面积格或时间线段",
+      "title": "第一块：平均分成5份",
+      "goal": "求30天每公顷总供给",
+      "entry": "同面积才可比",
+      "question": "300份平均分给5公顷，每公顷多少？",
+      "visual": "五等格，标出每格相同单位",
       "reveal": [
-        "先预测",
-        "再揭晓"
+        "10×30=300",
+        "300÷5=60份"
       ],
-      "exit": "第二块归一",
-      "teacher": "要求学生解释单位",
+      "exit": "30天每公顷总供60份",
+      "teacher": "追问60是总供给还是一开始的草量",
+      "misconception": "把60当原有草",
+      "successCriterion": "能解释除数5的单位",
       "dependencies": [
         "grass-3"
-      ]
+      ],
+      "visualMode": "exact"
     },
     {
       "id": "grass-5",
-      "title": "比较差量",
-      "goal": "比较差量",
-      "entry": "前一页结论",
-      "question": "为什么这样计算？",
-      "visual": "面积格或时间线段",
+      "title": "第二块：平均分成15份",
+      "goal": "求45天每公顷总供给",
+      "entry": "已会单位面积归一",
+      "question": "1260份分给15公顷，每公顷多少？",
+      "visual": "15个相同面积格",
       "reveal": [
-        "先预测",
-        "再揭晓"
+        "28×45=1260",
+        "1260÷15=84份"
       ],
-      "exit": "比较差量",
-      "teacher": "要求学生解释单位",
+      "exit": "45天每公顷总供84份",
+      "teacher": "提醒两个60/84的单位一样",
+      "misconception": "仍比较300与1260",
+      "successCriterion": "用同单位表达84份",
       "dependencies": [
+        "grass-3",
         "grass-4"
-      ]
+      ],
+      "visualMode": "exact"
     },
     {
       "id": "grass-6",
-      "title": "5天周期",
-      "goal": "5天周期",
-      "entry": "前一页结论",
-      "question": "为什么这样计算？",
-      "visual": "面积格或时间线段",
+      "title": "比较多生长的15天",
+      "goal": "将差量归因于时间",
+      "entry": "同单位总供给60和84",
+      "question": "多24份从哪里来？",
+      "visual": "建议同尺度60整块与84整块，额外24着色，未知初始量不拆",
       "reveal": [
-        "先预测",
-        "再揭晓"
+        "84−60=24份",
+        "45−30=15天"
       ],
-      "exit": "5天周期",
-      "teacher": "要求学生解释单位",
+      "exit": "每公顷15天长24份",
+      "teacher": "若答面积大，问此时比较多少公顷",
+      "misconception": "将24当每天增长",
+      "successCriterion": "说明差量和时间差的关系",
       "dependencies": [
+        "grass-4",
         "grass-5"
-      ]
+      ],
+      "visualMode": "exact"
     },
     {
       "id": "grass-7",
-      "title": "原有量",
-      "goal": "原有量",
-      "entry": "前一页结论",
-      "question": "为什么这样计算？",
-      "visual": "面积格或时间线段",
+      "title": "每5天长8份草",
+      "goal": "选择整数时间周期",
+      "entry": "每15天长24份",
+      "question": "把15天平均分3组，每组长多少？",
+      "visual": "三个等长5天格",
       "reveal": [
-        "先预测",
-        "再揭晓"
+        "15÷5=3组",
+        "24÷3=8份"
       ],
-      "exit": "原有量",
-      "teacher": "要求学生解释单位",
+      "exit": "每公顷每5天生长8份",
+      "teacher": "区分天数与周期数",
+      "misconception": "24÷5",
+      "successCriterion": "解释8份对应5天而非1天",
       "dependencies": [
         "grass-6"
-      ]
+      ],
+      "visualMode": "exact"
     },
     {
       "id": "grass-8",
-      "title": "80天供草",
-      "goal": "80天供草",
-      "entry": "前一页结论",
-      "question": "为什么这样计算？",
-      "visual": "面积格或时间线段",
+      "title": "找出原有的12份草",
+      "goal": "从总供给扣除已知生长量",
+      "entry": "30天60份，每5天长8份",
+      "question": "一开始有多少？",
+      "visual": "6个新增8份格，剩余待求；揭晓后才精确分割",
       "reveal": [
-        "先预测",
-        "再揭晓"
+        "30÷5=6",
+        "6×8=48",
+        "60−48=12份"
       ],
-      "exit": "80天供草",
-      "teacher": "要求学生解释单位",
+      "exit": "每公顷初始12份",
+      "teacher": "让学生说明为什么是减而不是加",
+      "misconception": "把48当原有量",
+      "successCriterion": "正确解释60的组成",
       "dependencies": [
+        "grass-4",
         "grass-7"
-      ]
+      ],
+      "visualMode": "exact"
     },
     {
       "id": "grass-9",
-      "title": "还原24公顷",
-      "goal": "还原24公顷",
-      "entry": "前一页结论",
-      "question": "为什么这样计算？",
-      "visual": "面积格或时间线段",
+      "title": "我们已经知道两个秘密",
+      "goal": "区分库存与速率",
+      "entry": "初始12份、每5天长8份",
+      "question": "两个数字分别代表什么？",
+      "visual": "初始与周期增长并列，单位清楚",
       "reveal": [
-        "先预测",
-        "再揭晓"
+        "原有12份/公顷",
+        "每5天8份/公顷"
       ],
-      "exit": "还原24公顷",
-      "teacher": "要求学生解释单位",
+      "exit": "掌握两个不变量",
+      "teacher": "用口头语言区分存量和变化量",
+      "misconception": "12与8单位混用",
+      "successCriterion": "能说出两个量的不同含义",
       "dependencies": [
+        "grass-7",
         "grass-8"
-      ]
+      ],
+      "visualMode": "exact"
     },
     {
       "id": "grass-10",
-      "title": "平均分",
-      "goal": "平均分",
-      "entry": "前一页结论",
-      "question": "为什么这样计算？",
-      "visual": "面积格或时间线段",
+      "title": "80天的草量",
+      "goal": "将增长周期应用到80天",
+      "entry": "两个不变量已知",
+      "question": "1公顷80天总供给是多少？",
+      "visual": "16个5天格与初始12份",
       "reveal": [
-        "先预测",
-        "再揭晓"
+        "80÷5=16",
+        "16×8=128",
+        "128+12=140份"
       ],
-      "exit": "平均分",
-      "teacher": "要求学生解释单位",
+      "exit": "每公顷80天总供140份",
+      "teacher": "追问为什么还要加12",
+      "misconception": "只算128份",
+      "successCriterion": "解释总供给等于初始加生长",
       "dependencies": [
         "grass-9"
-      ]
+      ],
+      "visualMode": "exact"
     },
     {
       "id": "grass-11",
-      "title": "验算",
-      "goal": "验算",
-      "entry": "前一页结论",
-      "question": "为什么这样计算？",
-      "visual": "面积格或时间线段",
+      "title": "扩大到24公顷",
+      "goal": "从单位面积还原总面积",
+      "entry": "每公顷140份",
+      "question": "24公顷一共供多少？",
+      "visual": "24个等面积格，每格140份",
       "reveal": [
-        "先预测",
-        "再揭晓"
+        "140×24=3360份"
       ],
-      "exit": "验算",
-      "teacher": "要求学生解释单位",
+      "exit": "24公顷80天总供3360份",
+      "teacher": "核对格子数与总面积",
+      "misconception": "误除24",
+      "successCriterion": "能从单位量还原整体",
       "dependencies": [
         "grass-10"
-      ]
+      ],
+      "visualMode": "exact"
     },
     {
       "id": "grass-12",
-      "title": "互动",
-      "goal": "互动",
-      "entry": "前一页结论",
-      "question": "为什么这样计算？",
-      "visual": "面积格或时间线段",
+      "title": "答案：42头牛",
+      "goal": "按每头80天的食量平均分",
+      "entry": "3360份供给，每头每天1份",
+      "question": "每头80天吃80份，能供多少头？",
+      "visual": "总量分成每组80份，揭晓牛群数",
       "reveal": [
-        "先预测",
-        "再揭晓"
+        "3360÷80=42头"
       ],
-      "exit": "互动",
-      "teacher": "要求学生解释单位",
+      "exit": "恰供42头牛80天",
+      "teacher": "检查单位是头而非天",
+      "misconception": "把3360当牛数",
+      "successCriterion": "42×80=3360",
       "dependencies": [
         "grass-11"
-      ]
+      ],
+      "visualMode": "exact"
     },
     {
       "id": "grass-13",
-      "title": "总结",
-      "goal": "总结",
-      "entry": "前一页结论",
-      "question": "为什么这样计算？",
-      "visual": "面积格或时间线段",
+      "title": "动手实验",
+      "goal": "解释面积和时间变化对完整牛数的影响",
+      "entry": "已掌握一般归一结构",
+      "question": "面积加倍或时间延长，结果怎样？",
+      "visual": "面积与时间滑块；显示初始、增长、总供及向下取整",
       "reveal": [
-        "先预测",
-        "再揭晓"
+        "面积增大总供给按比例增加",
+        "非整数牛数取下整，表示至少吃够而非恰好吃完"
       ],
-      "exit": "总结",
-      "teacher": "要求学生解释单位",
+      "exit": "区分可供养数量和恰好耗尽",
+      "teacher": "先预测，再操作并解释",
+      "misconception": "四舍五入可能超出供给",
+      "successCriterion": "能用余量解释取整",
       "dependencies": [
+        "grass-9",
         "grass-12"
-      ]
+      ],
+      "visualMode": "exact"
+    },
+    {
+      "id": "grass-14",
+      "title": "回顾四步与完整算式",
+      "goal": "复述方法并独立检验原两组条件",
+      "entry": "已有答案与交互观察",
+      "question": "不用背公式，怎样验证并迁移？",
+      "visual": "归一→差量→原有→还原流程",
+      "reveal": [
+        "5×(12+6×8)=300",
+        "15×(12+9×8)=1260",
+        "24×(12+16×8)=3360"
+      ],
+      "exit": "复述方法、验证答案、识别适用条件",
+      "teacher": "要求学生解释每次除法对应的单位",
+      "misconception": "只验证最后一步",
+      "successCriterion": "能复现两组原始条件",
+      "dependencies": [
+        "grass-6",
+        "grass-8",
+        "grass-12"
+      ],
+      "visualMode": "exact"
     }
   ]
 }

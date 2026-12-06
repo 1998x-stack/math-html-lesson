@@ -28,39 +28,72 @@
         ],
         "properties": {
           "id": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "title": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "goal": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "entry": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "question": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "visual": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "exit": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "teacher": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "reveal": {
             "type": "array",
             "items": {
-              "type": "string"
-            }
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
           },
           "dependencies": {
             "type": "array",
             "items": {
               "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "misconception": {
+            "type": "string",
+            "minLength": 1
+          },
+          "successCriterion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "visualMode": {
+            "enum": [
+              "exact",
+              "schematic"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
             }
           }
         }

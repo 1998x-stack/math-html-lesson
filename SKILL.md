@@ -23,7 +23,7 @@ description: 将用户提供的数学题（文字、截图、讲义、试卷）�
 
 ## 3. 资源路由（渐进式加载）
 
-先读本文件，再按任务读取相应参考，避免无差别加载所有文档。
+先读本文件与 `references/README.md`。完整课件任务必读 01/02/03/06/09，再按实现需要读04/05/10及对应专题。避免无差别加载所有文档。
 
 | 需要解决的任务 | 读取 |
 |---|---|
@@ -68,7 +68,7 @@ description: 将用户提供的数学题（文字、截图、讲义、试卷）�
 
 ### D. Build storyboard：构造问题链和页卡
 
-每页必须包含：`id`、教学目的、入场时学生已知、一个焦点问题/结论、可见内容、图示映射、揭晓顺序、离场时学生掌握、教师提示、数学依赖。复杂页拆成多页，不要求固定页数；默认单题6–16页，取决于认知节点。参考 `references/02-pedagogy-storyboard.md`。
+每页必须包含：`id`、教学目的、入场时学生已知、一个焦点问题/结论、可见内容、图示映射、揭晓顺序、离场时学生掌握、教师提示、数学依赖。复杂页拆成多页，不要求固定页数；默认单题6–16页，取决于认知节点。参考 `references/02-pedagogy-storyboard.md`。V2.5 另要求 misconception、successCriterion；记录 visualMode（exact/schematic）、账本 evidence ID。执行 node scripts/check_storyboard.cjs storyboard.json；静态 V1 可追加 HTML 路径，校验页数与标题。
 
 推荐链路：情境→读题→错误对比→统一基准→逐步推理→关键发现→迁移到未知条件→答题与检查→互动探索→总结。每个关键未知量先让学生预测，揭晓后解释它的意义，再推进。
 
@@ -82,7 +82,7 @@ description: 将用户提供的数学题（文字、截图、讲义、试卷）�
 
 ### F. Implement：实现单文件 HTML
 
-以 `assets/templates/deck.html` 为骨架，替换标题、所有示例页和互动逻辑。保持 `<section class="slide" data-title="...">`、`.reveal` + `data-step`、`id=prev/next/counter/progress/directory` 约定，或同步更新测试契约。使用语义 HTML、CSS 自定义变量、SVG viewBox、原生 JS；不引入 CDN、远程字体、远程脚本、网络请求。数学式用 HTML/Unicode 或内联 SVG；若复杂公式必须引入离线可用的本地资源并说明。
+根据需要以静态 `assets/templates/deck.html` 或数据驱动 `assets/templates/interactive-deck.html` 为骨架，替换标题、所有示例页和互动逻辑。保持 `<section class="slide" data-title="...">`、`.reveal` + `data-step`、`id=prev/next/counter/progress/directory` 约定，或同步更新测试契约。使用语义 HTML、CSS 自定义变量、SVG viewBox、原生 JS；不引入 CDN、远程字体、远程脚本、网络请求。数学式用 HTML/Unicode 或内联 SVG；若复杂公式必须引入离线可用的本地资源并说明。
 
 - 下一步：当前页先揭晓同组内容，再翻页。上一步逆向恢复；目录跳转明确是否保留历史状态；Home/End定义清楚。
 - `data-step` 同值的多个元素同一次揭晓；拒绝嵌套 reveal，避免一层隐藏另一层；未揭晓元素不可聚焦/不可被辅助技术读取。
@@ -100,6 +100,9 @@ description: 将用户提供的数学题（文字、截图、讲义、试卷）�
 命令（从技能根目录执行）：
 
 ```bash
+node scripts/check_storyboard.cjs /path/to/storyboard.json
+node --test tests/*.test.cjs
+# 静态 V1 才使用下一条；V2 运行时生成 slide
 python scripts/check_deck.py /path/to/lesson.html
 python scripts/browser_check.py /path/to/lesson.html --out /tmp/lesson-qa
 ```
@@ -144,3 +147,7 @@ python scripts/browser_check.py /path/to/lesson.html --out /tmp/lesson-qa
 
 ### V2.4 高中导数
 读取 `references/14-derivative.md`；使用 `functions.js` + `derivative.js`、`examples/derivative.html`。差商极限、驻点变号、闭区间端点、参数退化及恒成立量词均需单独验收。
+
+## V2.5 Reference depth and evidence contract
+
+每个专题先建立数学结构、推导与反例，再选择组件。文档中的未实现案例不可冒充已有组件。四层 QA 按 `assets/templates/qa-report.schema.json` 记录状态与证据；没有实际运行不得填 PASS。历史 QA 不可当作新版本证据。改良分镜见 `examples/grass-storyboard.json`，与历史14页标题一致，但历史HTML未重绘，不能宣称视觉缺陷已修复。

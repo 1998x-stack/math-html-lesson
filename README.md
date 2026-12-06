@@ -6,7 +6,7 @@
 
 数学题 → 严谨推理 → 教学分镜 → 数学可视化 → 单文件 HTML
 
-![Version](https://img.shields.io/badge/version-2.4-17664d)
+![Version](https://img.shields.io/badge/version-2.5-17664d)
 ![Runtime](https://img.shields.io/badge/runtime-HTML%20%2B%20SVG%20%2B%20JS-2563eb)
 ![Offline](https://img.shields.io/badge/lessons-offline%20ready-64748b)
 
@@ -61,6 +61,12 @@ flowchart LR
 | [tests/](tests/) | Mathematical and renderer regression tests |
 | [qa/](qa/) | Stage-specific verification evidence and limitations |
 
+## V2.5 — Deep reference library
+
+The reference library is now a set of worked teaching manuals rather than short summaries. Start at [Reference index](references/README.md). The new high-school material covers the difference between potential bounds and constrained extrema, oriented dihedral angles, exact conditional probabilities and Bayes tables, restricted-domain root counts, parameter critical points, strict inequalities and quantifiers. New examples in references are teaching/derivation examples; not all are packaged as interactive components.
+
+The revised [14-page grass storyboard](examples/grass-storyboard.json) matches archived page titles and includes distinct questions, misconception checks, and exit criteria. The original HTML is preserved; the storyboard documents recommended repairs, not a claim that the old HTML has been redrawn. [V2.5 audit](qa/v2.5-reference-audit.md) · [Domain review](qa/v2.5-domain-review.md) · [V2.5 validation](qa/v2.5-validation.md).
+
 ## High-school visual toolkit
 
 | Module | Implemented capabilities | Important boundary |
@@ -74,8 +80,8 @@ flowchart LR
 ## Quick start
 
 ```bash
-git clone https://github.com/1998x-stack/math-lessons.git
-cd math-lessons
+git clone https://github.com/1998x-stack/math-html-lesson.git
+cd math-html-lesson
 # Open examples/spatial.html directly in your browser.
 python scripts/build_lesson.py examples/derivative.js output/derivative.html core functions derivative
 ```
@@ -88,7 +94,7 @@ For agents with a directory-based skill loader, place this repository's skill di
 
 ```bash
 mkdir -p .pi/skills
-git clone https://github.com/1998x-stack/math-lessons.git .pi/skills/math-html-lesson
+git clone https://github.com/1998x-stack/math-html-lesson.git .pi/skills/math-html-lesson
 ```
 
 Compatibility with a specific agent loader depends on its configuration; this repository has not been tested on every agent platform.
@@ -125,6 +131,7 @@ Load core before domain modules; derivative depends on functions. The builder em
 
 ```bash
 node --test tests/*.test.cjs
+node scripts/check_storyboard.cjs examples/grass-storyboard.json assets/examples/grass/lesson.html
 python scripts/check_deck.py assets/examples/grass/lesson.html
 # Optional browser smoke (requires Playwright + Chromium)
 python -m pip install playwright
@@ -157,7 +164,8 @@ The original V1 historical QA is preserved with its limitations in [QA.md](QA.md
 | V2.2 | Implemented | Exact probability |
 | V2.3 | Implemented | Domain-aware functions |
 | V2.4 | Implemented | Derivative reasoning |
-| V2.5 | Planned | Browser E2E across viewports; full visual/reveal review, broader subject components |
+| V2.5 | Implemented (references + structural gates) | Detailed reference manuals, revised storyboard and validation |
+| V2.6 | Planned | Browser E2E across viewports; full visual/reveal review, broader subject components |
 | V3 | Planned | Competing lesson designs and teaching critic |
 
 ## Contributing

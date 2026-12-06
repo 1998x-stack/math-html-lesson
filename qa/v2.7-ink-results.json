@@ -1,0 +1,78 @@
+{
+  "browser": "Chromium 144.0.7559.96",
+  "engineFingerprint": "1d29248",
+  "baseline": {
+    "duplicateMount": {
+      "before": 9,
+      "after": 18
+    }
+  },
+  "core": {
+    "checks": 140,
+    "failures": 0,
+    "errors": 0,
+    "requests": 0,
+    "decks": 1,
+    "viewport": [
+      1280,
+      720
+    ],
+    "deviceScaleFactor": 2,
+    "storage": "controlled shim"
+  },
+  "regression": {
+    "checks": 1927,
+    "failures": 0,
+    "errors": 0,
+    "requests": 0,
+    "decks": 8,
+    "slides": 67,
+    "allDecksViewport": [
+      1280,
+      720
+    ],
+    "additionalSingleDeckViewports": [
+      [
+        1920,
+        1080
+      ],
+      [
+        1024,
+        768
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        844,
+        390
+      ]
+    ],
+    "pointer": "synthetic"
+  },
+  "burst": {
+    "events": 500,
+    "baseline": {
+      "immediate": 501,
+      "afterFrame": 501,
+      "totalRedraws": 502,
+      "ms": 31.8,
+      "pixels": 614460
+    },
+    "candidate": {
+      "immediate": 1,
+      "afterFrame": 2,
+      "totalRedraws": 3,
+      "ms": 9.7,
+      "pixels": 614460
+    }
+  },
+  "limitations": [
+    "initial full matrix timed out",
+    "file and routed HTTP navigation blocked",
+    "storage shim not actual persistence",
+    "repository builder fixture not executed",
+    "no physical Mac/pen, full Safari/Firefox or long-session test"
+  ]
+}

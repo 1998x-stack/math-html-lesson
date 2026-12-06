@@ -65,3 +65,6 @@
 
 ## G17 · 批注保存、跨课件导入和资源边界（preventive, P1）
 批注文件包含版本、课件 ID、页标题顺序；错误文件不修改当前数据，替换前确认。v1 无标题序列，不自动迁移；旧文件导出后人工确认。隐藏页释放像素缓冲，按帧合并移动重绘，限制历史与导入体积；不将代码结构优化冒充实测 FPS 提升。真实存储权限及真机设备另测。
+
+### G16 regression evidence · V2.7
+Real mouse core: 140 checks; separate DOM/synthetic regression: 1,927 checks. Exact scope in qa/v2.7-ink.md. Initial full matrix timed out, split into faster deterministic runs. In a 500-event same-task burst the clearRect count changed 502→3, not a real FPS measurement. Hidden buffers are released, not the history. Do not extrapolate to thousands of long strokes without a sustained test.

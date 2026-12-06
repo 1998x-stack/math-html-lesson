@@ -69,7 +69,7 @@ The revised [14-page grass storyboard](examples/grass-storyboard.json) matches a
 
 ## Gotchas & final practice
 
-Read [gotchas.md](references/gotchas.md) before creating each new deck. It records mathematical, pedagogical, visual and engineering failure modes, concrete prevention and regression criteria. Every new deck must end with an independently verified transfer exercise with hidden-by-default hints and answer. Archived examples are preserved; this rule applies when creating or revising decks.
+Read [gotchas.md](references/gotchas.md) before creating each new deck. It records mathematical, pedagogical, visual and engineering failure modes, concrete prevention and regression criteria. Every new deck must end with an independently verified transfer exercise with hidden-by-default hints and answer. Archived examples are preserved; this rule applies when creating or revising decks. Validate new storyboards with `node scripts/check_storyboard.cjs storyboard.json --new-deck`; the structural gate checks the final role, not the mathematical correctness or answer leakage.
 
 ## High-school visual toolkit
 

@@ -100,7 +100,7 @@ description: 将用户提供的数学题（文字、截图、讲义、试卷）�
 命令（从技能根目录执行）：
 
 ```bash
-node scripts/check_storyboard.cjs /path/to/storyboard.json
+node scripts/check_storyboard.cjs /path/to/storyboard.json --new-deck
 node --test tests/*.test.cjs
 # 静态 V1 才使用下一条；V2 运行时生成 slide
 python scripts/check_deck.py /path/to/lesson.html

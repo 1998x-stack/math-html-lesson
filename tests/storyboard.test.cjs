@@ -10,3 +10,6 @@ test("reject generic repeated question",()=>{const s=fresh();s.slides[1].questio
 test("reject count mismatch",()=>{const s=fresh();s.slides.pop();assert.ok(inspect(s,read("assets/examples/grass/lesson.html")).some(x=>x.includes("slide count")))});
 test("reject title mismatch",()=>{const s=fresh();s.slides[0].title="wrong";assert.ok(inspect(s,read("assets/examples/grass/lesson.html")).some(x=>x.includes("title mismatch")))});
 test("reject absent pedagogical criterion",()=>{const s=fresh();delete s.slides[0].successCriterion;assert.ok(inspect(s).some(x=>x.includes("missing successCriterion")))});
+
+test("new-deck practice gate rejects legacy summary when requested",()=>assert.ok(inspect(fresh(),null,{newDeck:true}).some(x=>x.includes("role=practice"))));
+test("new-deck practice gate accepts explicitly marked final exercise",()=>{const s=fresh();s.slides.at(-1).role="practice";assert.deepEqual(inspect(s,null,{newDeck:true}),[])});

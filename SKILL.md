@@ -138,3 +138,6 @@ python scripts/browser_check.py /path/to/lesson.html --out /tmp/lesson-qa
 
 ### V2.2 高中概率论
 读取 `references/12-probability.md`；使用 `probability.js` 和 `examples/probability.html`。明确抽样机制、等可能性、条件概率与独立性。精确计算优先；树枝概率与路径概率不可混用。
+
+### V2.3 高中函数
+读取 `references/13-functions.md`；使用 `functions.js` 和 `examples/functions.html`。定义域和分段开闭先于图像，采样不作证明，临界参数必须单独分析。

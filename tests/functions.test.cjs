@@ -1,0 +1,4 @@
+const assert=require("node:assert/strict"),F=require("../assets/components/functions.js");
+assert.deepEqual(F.parabolaRoots(1,0,-1),[-1,1]);assert.deepEqual(F.parabolaRoots(1,0,0),[0]);assert.deepEqual(F.parabolaRoots(1,0,1),[]);assert.throws(()=>F.parabola(0,0,0));assert.equal(F.piecewiseExample().fn(0),0);
+for(let h of [-2,-.5,0,.5,2])for(let k of [-2,0,2]){let c=F.reciprocal(h,k);for(let p of F.sampledPaths(c.fn,c.intervals,[-5,5],[-4,4]))assert.ok(p.every(([x])=>x<h)||p.every(([x])=>x>h));assert.equal(F.inDomain(h,c.intervals),false);assert.doesNotMatch(F.graph({curves:[c]}),/NaN|Infinity/)}
+console.log("function checks passed");

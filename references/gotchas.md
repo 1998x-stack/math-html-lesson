@@ -71,3 +71,6 @@ Real mouse core: 140 checks; separate DOM/synthetic regression: 1,927 checks. Ex
 
 ## G18 · 点击后快捷键失效（observed, P1）
 实际复现 V2.7 点击 Next 后焦点在按钮，ArrowRight 被全局过滤；滑块聚焦后 R 被 Ink handler 过滤，PageDown 也不翻页。V2.8 单一捕获路由保留按钮 Space/Enter 与滑块方向键，PageUp/Down 导航，R/P 等可在滑块聚焦时切换，保护编辑框和 IME，帮助对话框不触发后台课件。不得靠 blur 所有控件或取消全部默认行为来修复。复测实际点击、focus、keyboard.press、Mac Meta Z、Ctrl Z、弹窗隔离。参见 17 与 QA。
+
+### G18 regression evidence
+Full export matrix: 8 decks × 5 viewports × all reveal states (1,145 states); 10,879 checks plus initial 363, no final detected failures. Native Space and fullscreen entry invocation (mock only) also checked. All source lesson objects unchanged. Do not use a synthetic fullscreen probe as evidence of actual fullscreen support. See qa/v2.8-ui-keyboard.md.

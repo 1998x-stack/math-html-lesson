@@ -1,0 +1,51 @@
+{
+  "baseline": {
+    "buttonFocus": "ArrowRight unchanged after click Next",
+    "rangeFocus": "R and PageDown ignored"
+  },
+  "browser": "Chromium 144.0.7559.96",
+  "checks": {
+    "initial": 363,
+    "full": 10879,
+    "total": 11242,
+    "resolver": 26
+  },
+  "matrix": {
+    "decks": 8,
+    "slides": 67,
+    "viewports": [
+      [
+        1280,
+        720
+      ],
+      [
+        1920,
+        1080
+      ],
+      [
+        1024,
+        768
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        844,
+        390
+      ]
+    ],
+    "revealStates": 1145
+  },
+  "sourceObjectsEqual": 8,
+  "failures": 0,
+  "pageErrors": 0,
+  "externalRequests": 0,
+  "limitations": [
+    "inline loading",
+    "fullscreen entry mocked only",
+    "actual Mac and Safari unverified",
+    "repository fixture not executed",
+    "representative screenshot inspection"
+  ]
+}

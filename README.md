@@ -69,7 +69,7 @@ The revised [14-page grass storyboard](examples/grass-storyboard.json) matches a
 
 ## V2.8 — Lesson art direction and reliable shortcuts
 
-Adapted from Generative-UI v4 lesson profile: quieter chrome, clearer visual hierarchy, visible ink mode and keyboard help. A unified keyboard router fixes focus-related navigation/pen failures; PageUp/PageDown navigate even when a slider is focused, arrows still change its value. See [UI and keyboard contract](references/17-lesson-ui-shortcuts.md) and [QA](qa/v2.8-ui-keyboard.md). Old HTML remains archived; rebuild or use the updated Math Sprint export.
+Adapted from Generative-UI v4 lesson profile: quieter chrome, clearer visual hierarchy, visible ink mode and keyboard help. A unified keyboard router fixes focus-related navigation/pen failures; PageUp/PageDown navigate even when a slider is focused, arrows still change its value. See [UI and keyboard contract](references/17-lesson-ui-shortcuts.md) and [QA](qa/v2.8-ui-keyboard.md). Old HTML remains archived; rebuild or use the updated Math Sprint export. Reproduce focus handling with `python scripts/test_shortcuts_browser.py` (or `--inline` if file navigation is unavailable) and resolver cases with `node --test tests/shortcuts.test.cjs`.
 
 ## V2.7 — Ink 2.0 reliability
 

@@ -105,6 +105,58 @@
           }
         }
       }
+    },
+    "opening": {
+      "type": "object",
+      "required": [
+        "visualRequired",
+        "mode",
+        "objects",
+        "relations",
+        "target",
+        "reason",
+        "answerHidden"
+      ],
+      "properties": {
+        "visualRequired": {
+          "type": "boolean"
+        },
+        "mode": {
+          "enum": [
+            "exact",
+            "schematic",
+            "none"
+          ]
+        },
+        "objects": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "relations": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "answerHidden": {
+          "const": true
+        }
+      },
+      "description": "Required for V2.9 authoring; optional for archived legacy storyboards."
     }
   }
 }

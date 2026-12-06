@@ -193,3 +193,7 @@ The original V1 historical QA is preserved with its limitations in [QA.md](QA.md
 Start from [SKILL.md](SKILL.md). Add a mathematical ledger, a minimal example, explicit assumptions and boundaries, regression tests, and an honest QA report. For new geometry or graph components, include degenerate cases and demonstrate that UI changes preserve mathematical invariants.
 
 This repository does not yet declare a software license; do not assume redistribution rights beyond those granted by the owner.
+
+## V2.9 — First-frame mathematical visualization
+
+The first slide is the complete problem scene, not a cover. Explicit opening contract, screenshot review, and answer-hidden gate. See [opening visual playbook](references/18-opening-visualization.md), `node scripts/check_opening.cjs storyboard.json`. Existing examples stay archived; the separately delivered Math Sprint V2.9 refresh redraws eight opening scenes. No claim of automatically understanding diagram semantics.

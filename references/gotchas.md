@@ -74,3 +74,6 @@ Real mouse core: 140 checks; separate DOM/synthetic regression: 1,927 checks. Ex
 
 ### G18 regression evidence
 Full export matrix: 8 decks × 5 viewports × all reveal states (1,145 states); 10,879 checks plus initial 363, no final detected failures. Native Space and fullscreen entry invocation (mock only) also checked. All source lesson objects unchanged. Do not use a synthetic fullscreen probe as evidence of actual fullscreen support. See qa/v2.8-ui-keyboard.md.
+
+## G19 · 首页数学对象缺失（observed, P1）
+七宝 Q11 旧首页只有弦与对称轴，没有题设双曲线 C。修复不是增加装饰，而是先列原始对象、约束、所求，再用合法构型绘制双曲线两支、A/B/M/N、l、坐标系及横坐标关系；隐藏待求 b。V2.9 另七题同样补齐首屏。首轮发现844×390双曲线页2px纵向溢出，调整首页间距；截图发现局部重复标注风险，删去重复图中文字，保留读图线索。最终40个首页/视口组合共440项通过；不是全课每一状态复验。题型清单、开场声明、实际截图分别验收，不能用元素计数证明语义完整。

@@ -32,3 +32,6 @@ ID / gate / severity / expected / observed / evidence / root_cause / proposed_fi
 
 ## 8. 新课件终页与经验库门禁
 P1：最后一页不是同类独立练习，或练习答案默认泄露。验收：末页 role=practice、题意自足、变式已独立验算、初始状态无答案、每一步揭晓与撤回可操作。读 gotchas.md 相关 ID；实际缺陷写入 QA，若授权维护 Skill 则将新根因沉淀至 gotchas.md。历史示例不自动获得新规范 PASS。
+
+## V2.9 首屏门禁
+缺核心对象、错误的图形关系、默认首屏隐藏题设必须图形、提前显示所求结论均阻塞验收。先检查 opening 声明，再对照原题逐项检查可见 SVG 与读图线索；实际截图核对比例、标签、边界及遮挡。参考 18。自动检查不能代替数学和视觉审稿。

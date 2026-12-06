@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.9
+- First-frame mathematical scene gate, opening declaration and negative structural tests; source objects, constraints, target, no answer leakage.
+- Eight Math Sprint opening scenes redesigned in separate delivery; 440 final local checks, not full-deck revalidation.
 ## 2.8
 - Adapted Generative-UI lesson art direction, compact chrome, explicit ink mode, keyboard help.
 - Unified keyboard routing; repaired navigation after buttons and tool shortcuts after range input focus; preserve text/IME/modal isolation and native control activation.

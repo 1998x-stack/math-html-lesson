@@ -68,6 +68,8 @@ description: 将用户提供的数学题（文字、截图、讲义、试卷）�
 
 ### D. Build storyboard：构造问题链和页卡
 
+**V2.9 首屏硬门禁**：凡涉及可视化的题目，首页默认态必须完整呈现原题核心数学对象与约束，并明确所求；禁止用装饰封面、仅局部辅助线或延迟到后页替代题目情境。先读 `references/18-opening-visualization.md`，填写顶层 `opening` 合同，运行 `node scripts/check_opening.cjs storyboard.json`，再检查实际首屏截图。纯代数不需要图时明确理由。
+
 每页必须包含：`id`、教学目的、入场时学生已知、一个焦点问题/结论、可见内容、图示映射、揭晓顺序、离场时学生掌握、教师提示、数学依赖。复杂页拆成多页，不要求固定页数；默认单题6–16页，取决于认知节点。参考 `references/02-pedagogy-storyboard.md`。V2.5 另要求 misconception、successCriterion；记录 visualMode（exact/schematic）、账本 evidence ID。执行 node scripts/check_storyboard.cjs storyboard.json；静态 V1 可追加 HTML 路径，校验页数与标题。
 
 推荐链路：情境→读题→错误对比→统一基准→逐步推理→关键发现→迁移到未知条件→答题与检查→互动探索→总结。每个关键未知量先让学生预测，揭晓后解释它的意义，再推进。
@@ -118,6 +120,8 @@ python scripts/browser_check.py /path/to/lesson.html --out /tmp/lesson-qa
 提供真实可访问的 HTML 文件，说明页数、适用学段、方法、导航方式、离线能力、实际测试和局限。给出可选讲义/教师稿，不强迫下载多个依赖。不要声称已经发布，除非用户明确授权且已验证发布。若生成环境无法浏览器测试，仍可交付已验证的部分，注明风险。
 
 ## 5. 最低验收清单
+
+- [ ] 首页完整原题情境：所需曲线、坐标、点、边界、运动或约束关系默认可见；主图真实/示意性质清楚，已知/所求可辨，答案不泄露；检查桌面和手机实际截图。
 
 - [ ] **最后一页为独立同类迁移练习**：至少改变一个条件，已独立求解验算；默认只显示题面，提示、推导和答案逐步揭晓，图示/图注/无障碍文本不提前泄露。新分镜末页标记 `role: practice`，不以总结页代替。
 

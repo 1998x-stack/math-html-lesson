@@ -167,3 +167,7 @@ python scripts/browser_check.py /path/to/lesson.html --out /tmp/lesson-qa
 ## V2.7 Ink 2.0 lifecycle and recording reliability
 
 Use the shared ink.js rather than a per-deck fork. Mount is idempotent per stage; pointer mode, toolbar actions, navigation, blur and pagehide finalize the current stroke. Read the versioned persistence, import and resource limits in references/16-ink-annotation.md. Verify page-local ink, actual pointer strokes, interrupted strokes, clear/undo/redo, MathML and slider compatibility, storage denial, export/import roundtrip, invalid import rejection, and duplicate mount. Legacy v1 local storage is not silently migrated; export from the old deck and explicitly import into the matching new deck. Do not claim a full recording or device test without evidence. Run scripts/test_ink_browser.py against a freshly built recording example; distinguish inline storage-shim tests from real file/HTTP storage tests.
+
+## V2.8 UI and keyboard contract
+
+Read `references/17-lesson-ui-shortcuts.md`: adapt Generative-UI lesson art direction; the builder inlines lesson-ui.css and shortcuts.js. Preserve native MathML, content, ink state and final independent practice. Bind one keyboard router after Ink mount; do not add competing handlers. Verify button/slider focus, input/IME isolation, help modal, Mac undo/redo, and responsive layouts. Provide actual visual evidence and disclose incomplete device/visual tests.

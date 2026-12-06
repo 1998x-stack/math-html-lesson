@@ -1,4 +1,4 @@
-# Reference library · V2.6
+# Reference library · V2.8
 
 Use this index for progressive loading; all files are teaching playbooks, not automatically verified lesson implementations.
 
@@ -23,3 +23,5 @@ Use this index for progressive loading; all files are teaching playbooks, not au
 |[16 Ink](16-ink-annotation.md)|Every new deck|Page-local annotations, recording workflow|
 
 Read 01/02/03/06/09 for any full task, then select 04/05/10 for implementation and the domain reference. Read 07 for the normalization case, 08 for mixed-topic routing. The existing interactive examples cover selected cases, not every proof or renderer described here. Any added reference must include at least a real derivation or worked example, applicable conditions, a counterexample, teaching decisions and evidence-based acceptance criteria; a table of contents or generic checklist is insufficient.
+
+- [17 Lesson UI and shortcuts](17-lesson-ui-shortcuts.md) — required for new interactive decks.

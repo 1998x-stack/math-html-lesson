@@ -31,3 +31,7 @@ Version 2 JSON: {version:2,id,titles,pages}; titles must match the exact ordered
 
 ### Limits
 Up to 2,000 operations/page, 10,000 samples/stroke, 100,000 samples/deck (including redo), and 4 MB import bytes / 4 million serialized storage characters. These are protective limits, not a guarantee that every maximum-size drawing fits localStorage or import size. Large histories can hit a limit; export early, undo operations or use a fresh lesson version. No pressure sensitivity, PNG import/export, auto-recording, conflict merging, or general responsive ink anchoring. Tests must include duplicate mount, empty getCoalescedEvents, pointerup endpoint, interruption, v2 import matching, rejected import and storage denial. Full real file/HTTP persistence, Safari and physical Mac input remain separate gates.
+
+## V2.8 keyboard supersedes previous listener details
+
+Ink no longer owns a document keydown handler. Bind `MathLessonShortcuts.bind({ink,next,prev,fullscreen})` once after mount. Ctrl/Command Z works in pointer mode as well as pen mode outside editable/modal contexts; range arrows remain native and PageUp/PageDown navigate. See 17 for full routing and regression contract.

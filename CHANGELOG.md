@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.8
+- Adapted Generative-UI lesson art direction, compact chrome, explicit ink mode, keyboard help.
+- Unified keyboard routing; repaired navigation after buttons and tool shortcuts after range input focus; preserve text/IME/modal isolation and native control activation.
+- Shared builder integration and regression cases.
 ## 2.7
 - Ink 2.0: idempotent mount, stroke lifecycle, frame-coalesced redraw, bounded canvas and history, versioned identity and validated JSON import.
 - Browser regression suite and evidence; v1 local data retained but not silently migrated.

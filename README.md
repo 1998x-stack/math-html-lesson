@@ -67,6 +67,10 @@ The reference library is now a set of worked teaching manuals rather than short 
 
 The revised [14-page grass storyboard](examples/grass-storyboard.json) matches archived page titles and includes distinct questions, misconception checks, and exit criteria. The original HTML is preserved; the storyboard documents recommended repairs, not a claim that the old HTML has been redrawn. [V2.5 audit](qa/v2.5-reference-audit.md) · [Domain review](qa/v2.5-domain-review.md) · [V2.5 validation](qa/v2.5-validation.md).
 
+## V2.8 — Lesson art direction and reliable shortcuts
+
+Adapted from Generative-UI v4 lesson profile: quieter chrome, clearer visual hierarchy, visible ink mode and keyboard help. A unified keyboard router fixes focus-related navigation/pen failures; PageUp/PageDown navigate even when a slider is focused, arrows still change its value. See [UI and keyboard contract](references/17-lesson-ui-shortcuts.md) and [QA](qa/v2.8-ui-keyboard.md). Old HTML remains archived; rebuild or use the updated Math Sprint export.
+
 ## V2.7 — Ink 2.0 reliability
 
 Idempotent mount, safe interruption handling, frame-coalesced pointer redraw, hidden canvas buffer release, bounded backing store, validated JSON import/export and page-title-aware storage identity. Legacy v1 exports may be explicitly imported into the matching lesson; existing v1 storage is retained but not automatically migrated. Read [Ink 2.0 QA](qa/v2.7-ink.md) for actual test scope and unresolved limits. Run `python scripts/test_ink_browser.py` after installing Playwright and Chromium. This is a regression suite, not a physical-device or recording certification.
